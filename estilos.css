@@ -1,0 +1,236 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(circle at top, #2b1055, #0d0d1f 70%);
+    background-attachment: fixed;
+    color: #fff;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #b9b4d6;
+    margin-top: 10px;
+}
+
+/* ---------- TARJETAS ---------- */
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.tarjeta {
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta:hover {
+    transform: translateY(-10px);
+    border-color: #ff4fa3;
+    box-shadow: 0 15px 35px rgba(255, 79, 163, 0.45);
+}
+
+/* Portada de la tarjeta */
+.portada {
+    height: 170px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: linear-gradient(135deg, #ff4fa3, #7b2ff7);
+}
+
+.tarjeta:nth-child(2) .portada {
+    background: linear-gradient(135deg, #00c6ff, #7b2ff7);
+}
+
+.tarjeta:nth-child(3) .portada {
+    background: linear-gradient(135deg, #f7971e, #ff4fa3);
+}
+
+.tarjeta:nth-child(4) .portada {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+
+.tarjeta:nth-child(5) .portada {
+    background: linear-gradient(135deg, #fc466b, #3f5efb);
+}
+
+.tarjeta:nth-child(6) .portada {
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+}
+
+.tarjeta:nth-child(7) .portada {
+    background: linear-gradient(135deg, #f953c6, #b91d73);
+}
+
+.tarjeta:nth-child(8) .portada {
+    background: linear-gradient(135deg, #ff9966, #ff5e62);
+}
+
+.tarjeta:nth-child(9) .portada {
+    background: linear-gradient(135deg, #8e2de2, #4a00e0);
+}
+
+.tarjeta:nth-child(10) .portada {
+    background: linear-gradient(135deg, #1fa2ff, #12d8fa);
+}
+
+.nota {
+    font-size: 4.5rem;
+    opacity: 0.35;
+}
+
+.play {
+    position: absolute;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #7b2ff7;
+    font-size: 1.6rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-left: 4px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s;
+}
+
+.tarjeta:hover .play {
+    transform: scale(1.18);
+}
+
+/* Contenido de la tarjeta */
+.info {
+    padding: 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.12);
+}
+
+.genero {
+    display: inline-block;
+    border: 1.5px solid #ff4fa3;
+    color: #ff4fa3;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.tarjeta h3 {
+    font-size: 1.25rem;
+    margin-bottom: 5px;
+}
+
+.artista {
+    color: #b9b4d6;
+}
+
+.hint {
+    display: block;
+    margin-top: 16px;
+    padding: 9px;
+    text-align: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    transition: background 0.3s;
+}
+
+.tarjeta:hover .hint {
+    background: #ff4fa3;
+}
+
+/* ---------- MODAL ---------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal.activo {
+    display: flex;
+    animation: aparecer 0.3s ease;
+}
+
+.modal-contenido {
+    background: #1a1535;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 25px;
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-contenido h4 {
+    margin: 18px 0 10px;
+}
+
+.cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.cerrar:hover {
+    color: #ff4fa3;
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
